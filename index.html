@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaRav</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+
+    /* Background image (fits mobile & laptop) */
+    background-image: url("WhatsApp Image 2026-02-03 at 12.16.54 AM.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Dark overlay for readability */
+body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: -1;
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 320px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    /* backdrop-filter: blur(4px); */
+}
+
+.card h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+button {
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#yes {
+    background: #2ecc71;
+    color: white;
+}
+
+#no {
+    background: #e74c3c;
+    color: white;
+    position: absolute;
+}
+
+/* ---------- YES PAGE STYLES ---------- */
+
+.love-box{
+    border: 3px solid white;
+    border-radius: 22px;
+    padding: 25px 25px 30px;
+    background: rgba(255,255,255,0.15);
+    box-shadow: 0 0 25px rgba(255,255,255,0.4);
+    animation: pop 0.7s ease;
+    /* backdrop-filter: blur(6px); */
+}
+
+@keyframes pop{
+    from{transform:scale(0.6);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+.love-photo{
+    width:140px;
+    height:140px;
+    object-fit:cover;
+    border-radius:50%;
+    border:4px solid white;
+    margin-bottom:15px;
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+}
+
+/* floating hearts */
+.heart{
+    position:fixed;
+    bottom:-30px;
+    font-size:22px;
+    animation: floatUp linear forwards;
+    pointer-events:none;
+    z-index: 5;
+}
+
+@keyframes floatUp{
+    from{
+        transform: translateY(0) scale(1);
+        opacity:1;
+    }
+    to{
+        transform: translateY(-120vh) scale(1.6);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Hey Sakku 💕</h1>
+    <p>
+        From my heart to this screen…<br>
+        Will you be my Valentine?
+    </p>
+
+    <button id="yes" onclick="sayYes()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+</div>
+
+<script>
+const bgImage = "WhatsApp Image 2026-02-03 at 12.16.54 AM.jpeg";
+
+function sayYes() {
+
+    document.body.innerHTML = `
+    <div style="
+        height:100vh;
+        width:100%;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        background:url('${bgImage}') center / cover no-repeat;
+        color:white;
+        font-family:Arial, sans-serif;
+        text-align:center;
+        overflow:hidden;
+        position:relative;
+    ">
+
+        <div style="
+            position:absolute;
+            inset:0;
+            background:rgba(0,0,0,0.35);
+        "></div>
+
+        <div class="love-box" style="position:relative; z-index:2;">
+
+            <img src="WhatsApp Image 2026-02-02 at 11.49.47 PM.jpeg" class="love-photo" alt="My Love">
+
+            <h1>YAYYYY 💖</h1>
+            <p>
+                You just made me the happiest person alive 💕
+            </p>
+        </div>
+
+    </div>
+    `;
+
+    startHearts();
+}
+
+function moveNo() {
+    const button = document.getElementById("no");
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    button.style.left = x + "px";
+    button.style.top = y + "px";
+}
+
+function startHearts(){
+    setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+
+        const size = 16 + Math.random() * 24;
+        const duration = 4 + Math.random() * 3;
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = size + "px";
+        heart.style.animationDuration = duration + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, duration * 1000);
+
+    }, 250);
+}
+</script>
+
+</body>
+</html>
